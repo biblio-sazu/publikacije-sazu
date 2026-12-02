@@ -1,3 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
+
+
 /* =========================================
 RESET
 ========================================= */
@@ -28,13 +31,17 @@ body {
     background: var(--background);
     color: var(--text);
 
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+    font-family: 'Open Sans', sans-serif;
 
     line-height: 1.6;
 
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
 /* =========================================
@@ -75,6 +82,7 @@ VARIABLES
     --overlay-vertical-overlap: 7px;
 
 }
+
 
 /* =========================================
 HEADER
@@ -128,11 +136,11 @@ BRAND
     color: var(--blue);
 
     font-family:
-        Georgia,
+        "Baskerville",
         "Times New Roman",
         serif;
 
-    font-size: 26px;
+    font-size: 29px;
     font-weight: 400;
     line-height: 1;
 
@@ -147,10 +155,7 @@ BRAND
 
     color: var(--muted);
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: 'Open Sans', sans-serif;
 
     font-size: 13px;
     line-height: 1.2;
@@ -225,12 +230,9 @@ INTRO TEXT
 
     color: #444;
 
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+    font-family: 'Open Sans', sans-serif;
 
-    font-size: 0.92rem;
+    font-size: 0.91rem;
     font-weight: 400;
     line-height: 1.7;
 
@@ -287,10 +289,7 @@ FILTERS
 
     color: var(--blue);
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: 'Open Sans', sans-serif;
 
     font-size: 15px;
     font-weight: 400;
@@ -324,10 +323,7 @@ FILTER BUTTONS
     background: var(--white);
     color: #5c6970;
 
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+    font-family: 'Open Sans', sans-serif;
 
     font-size: 11.5px;
     font-weight: 400;
@@ -416,10 +412,7 @@ SUBCATEGORY WRAPPER
 
     color: var(--blue);
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: 'Open Sans', sans-serif;
 
     font-size: 12.5px;
     font-weight: 600;
@@ -481,10 +474,7 @@ SECTION TITLE + COUNT
 
     color: var(--blue);
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: 'Open Sans', sans-serif;
 
     font-size: 22px;
     font-weight: 400;
@@ -619,10 +609,7 @@ SEARCH + SORT
     background: var(--white);
     color: #5c6970;
 
-    font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+    font-family: 'Open Sans', sans-serif;
 
     font-size: 11.5px;
     font-weight: 400;
@@ -817,10 +804,7 @@ BOOK CONTENT
 
     color: var(--blue);
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: 'Open Sans', sans-serif;
 
     font-size: 14px;
     font-weight: 600;
@@ -1005,10 +989,7 @@ OVERLAY CONTENT
 
     color: var(--blue);
 
-    font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+    font-family: 'Open Sans', sans-serif;
 
     font-size: 13.5px;
     font-weight: 600;
@@ -1592,7 +1573,7 @@ REDUCED MOTION
     background: var(--white);
     color: #5c6970;
 
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Open Sans', sans-serif;
     font-size: 11.5px;
     font-weight: 400;
     line-height: 1.45;
@@ -1655,7 +1636,7 @@ REDUCED MOTION
 
     color: var(--blue);
 
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: 'Open Sans', sans-serif;
     font-size: 19px;
     font-weight: 400;
 }
@@ -1728,7 +1709,7 @@ REDUCED MOTION
     background: var(--white);
     color: var(--text);
 
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Open Sans', sans-serif;
     font-size: 12px;
 
     outline: none;
@@ -1787,7 +1768,7 @@ REDUCED MOTION
     border: 1px solid var(--border-light);
     border-radius: 4px;
 
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Open Sans', sans-serif;
     font-size: 12px;
 
     cursor: pointer;
@@ -1927,6 +1908,1009 @@ REDUCED MOTION
 
     .sort-label {
         font-size: 12.5px;
+    }
+
+}
+
+
+/* =========================================
+   SAZU TOP NAV – OPTIMISED
+========================================= */
+
+.sazu-topnav {
+    display: block;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e8eb;
+    position: relative;
+    z-index: 1000;
+}
+
+.sazu-topnav-inner {
+    width: 100%;
+    max-width: none;
+    min-height: clamp(75px, 8.5vw, 110px);
+    padding: 12px clamp(20px, 5vw, 5%);
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(10px, 2vw, 30px);
+}
+
+.sazu-brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.sazu-logo {
+    display: block;
+    width: auto;
+    height: clamp(55px, 6.5vw, 96px);
+    max-width: 420px;
+    object-fit: contain;
+}
+
+.sazu-topnav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.sazu-dropdown {
+    position: relative;
+}
+
+.sazu-dropdown>a {
+    display: block;
+    padding: 40px clamp(5px, 0.9vw, 14px);
+
+    color: #444;
+    font-family: 'Open Sans', sans-serif;
+    font-size: clamp(10px, 1.05vw, 14px);
+    font-weight: 500;
+
+    text-transform: uppercase;
+    letter-spacing: clamp(0.1px, 0.05vw, 0.7px);
+    text-decoration: none;
+
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+/* Desktop underline */
+
+.sazu-dropdown>a::after {
+    content: "";
+    position: absolute;
+    bottom: 36px;
+    left: 18px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--gold);
+    transition: width 0.25s ease;
+}
+
+.sazu-dropdown:hover>a::after,
+.sazu-dropdown:focus-within>a::after {
+    width: calc(100% - 36px);
+}
+
+.sazu-dropdown>a:hover {
+    color: #444;
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+.sazu-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+
+    .sazu-topnav-inner {
+        position: relative;
+        width: 100%;
+        min-height: 85px;
+        padding: 12px 20px;
+
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .sazu-brand {
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .sazu-logo {
+        height: 58px;
+        max-width: 100%;
+    }
+
+    /* Hamburger */
+
+    .sazu-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+
+        margin-left: auto;
+        padding: 9px;
+
+        border: 1px solid var(--border);
+        border-radius: 4px;
+
+        background: white;
+        cursor: pointer;
+    }
+
+    .sazu-menu-toggle span {
+        display: block;
+        width: 23px;
+        height: 2px;
+        margin: 0;
+
+        background: var(--blue);
+        border-radius: 2px;
+
+        transition: 0.2s ease;
+    }
+
+    /* Hamburger animation */
+
+    .sazu-menu-toggle.active span:first-child {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .sazu-menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .sazu-menu-toggle.active span:last-child {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Menu panel */
+
+    .sazu-topnav-menu {
+        display: none !important;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        width: 100%;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        margin: 0;
+        padding: 0 20px;
+
+        background: white;
+        border-top: 1px solid var(--border);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.10);
+
+        z-index: 1001;
+    }
+
+    .sazu-topnav-menu.mobile-open {
+        display: flex !important;
+    }
+
+    /* Main categories */
+
+    .sazu-dropdown {
+        width: 100%;
+    }
+
+    .sazu-topnav-menu .sazu-dropdown>a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+
+        position: relative !important;
+
+        width: 100%;
+        min-height: 48px;
+
+        padding: 5px 45px 5px 10px !important;
+
+        font-family: 'Open Sans', sans-serif !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        letter-spacing: 0.5px !important;
+        line-height: 1.2 !important;
+
+        color: #444 !important;
+        text-transform: uppercase;
+
+        border-bottom: none;
+    }
+
+    /* Submenus closed by default */
+
+    .sazu-dropdown-content {
+        display: none !important;
+
+        position: static;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+
+        width: 100%;
+        min-width: 0;
+
+        background: #f1f2f3 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Submenus open */
+
+    .sazu-dropdown.mobile-submenu-open>.sazu-dropdown-content {
+        display: block !important;
+    }
+
+    /* Subcategories */
+
+    .sazu-dropdown-content>a {
+        padding: 7px 8px 9px 15px !important;
+
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 1.2 !important;
+
+        color: #444 !important;
+        background: transparent !important;
+
+        border: none !important;
+        text-decoration: none !important;
+
+        transition: none !important;
+    }
+
+    /* Sub-subcategories */
+
+    .sazu-dropdown-content .sazu-dropdown-content a {
+        padding: 6px 8px 7px 28px !important;
+
+        font-size: 11px !important;
+        font-weight: 400 !important;
+        line-height: 1.2 !important;
+
+        color: #444 !important;
+        background: #f1f2f3 !important;
+
+        border: none !important;
+        text-decoration: none !important;
+
+        transition: none !important;
+    }
+
+}
+
+/* =========================================
+   SAZU MOBILE MENU – POSITION & ARROW FIX
+========================================= */
+
+@media (max-width: 1100px) {
+
+    /* Keep logo on the left and hamburger on the right */
+    .sazu-topnav-inner {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+    }
+
+    .sazu-brand {
+        order: 1 !important;
+        margin-right: auto !important;
+    }
+
+    .sazu-menu-toggle {
+        display: flex !important;
+        order: 2 !important;
+        margin-left: auto !important;
+        flex: 0 0 44px !important;
+    }
+}
+
+
+/* =========================================
+   SAZU MOBILE – STABLE DROPDOWN ARROWS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    /* Reserve space for the arrow */
+    .sazu-topnav-menu .sazu-dropdown>a {
+        padding-right: 45px !important;
+        position: relative !important;
+    }
+
+    /* Arrow – closed and open states */
+    .sazu-topnav-menu .sazu-dropdown>a::after {
+        content: "V" !important;
+
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+
+        position: absolute !important;
+        top: 50% !important;
+        right: 14px !important;
+        left: auto !important;
+        bottom: auto !important;
+
+        width: 25px !important;
+        height: 24px !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        color: #000 !important;
+        background: transparent !important;
+        border: none !important;
+
+        font-family: 'Open Sans', sans-serif !important;
+        font-size: 12px !important;
+        font-weight: 400 !important;
+        line-height: 24px !important;
+        text-align: center !important;
+
+        transform: translateY(-50%) scaleX(1.80) !important;
+        transform-origin: center center !important;
+
+        transition: none !important;
+        animation: none !important;
+        pointer-events: none !important;
+    }
+
+    /* Open state */
+    .sazu-topnav-menu .sazu-dropdown.mobile-submenu-open>a::after {
+        transform: translateY(-50%) rotate(180deg) scaleX(1.80) !important;
+    }
+
+    /* Keep arrow visible on hover, focus and click */
+    .sazu-topnav-menu .sazu-dropdown>a:hover::after,
+    .sazu-topnav-menu .sazu-dropdown>a:focus::after,
+    .sazu-topnav-menu .sazu-dropdown>a:active::after {
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+
+    /* Hide arrow only if there is no submenu */
+    .sazu-topnav-menu .sazu-dropdown:not(:has(> .sazu-dropdown-content))>a::after {
+        display: none !important;
+    }
+
+}
+
+/* =========================================
+   MOBILE – NESTED SUBMENU STYLING
+========================================= */
+
+@media (max-width: 1100px) {
+
+    /* -------------------------------------
+       NORMALIZE NESTED CONTAINERS
+    ------------------------------------- */
+
+    .sazu-topnav-menu .sazu-dropdown-content .sazu-dropdown {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+    }
+
+
+    /* -------------------------------------
+       FIRST-LEVEL SUBCATEGORIES
+       Includes categories with children
+    ------------------------------------- */
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content>a,
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content>.sazu-dropdown>a {
+
+        display: block !important;
+        box-sizing: border-box !important;
+
+        min-height: 0 !important;
+        height: auto !important;
+
+        padding: 8px 35px 8px 15px !important;
+        margin: 0 !important;
+
+        font-size: 13px !important;
+        font-weight: 400 !important;
+        line-height: 1.2 !important;
+
+        text-transform: none !important;
+    }
+
+
+    /* -------------------------------------
+       FIRST-LEVEL SUBCATEGORY ARROWS
+    ------------------------------------- */
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content>.sazu-dropdown>a::after {
+
+        font-size: 8px !important;
+
+        width: 20px !important;
+        height: 20px !important;
+        line-height: 20px !important;
+
+        right: 17px !important;
+        top: 50% !important;
+
+        transform: translateY(-50%) scaleX(1.8) !important;
+    }
+
+    /* Arrow rotates when its submenu opens */
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content>.sazu-dropdown.mobile-submenu-open>a::after {
+
+        transform: translateY(-50%) rotate(180deg) scaleX(1.8) !important;
+    }
+
+
+    /* -------------------------------------
+       SECOND-LEVEL SUBCATEGORIES
+    ------------------------------------- */
+
+    .sazu-topnav-menu .sazu-dropdown-content .sazu-dropdown-content>a,
+
+    .sazu-topnav-menu .sazu-dropdown-content .sazu-dropdown-content>.sazu-dropdown>a {
+
+        display: block !important;
+        box-sizing: border-box !important;
+
+        min-height: 0 !important;
+        height: auto !important;
+
+        padding: 7px 8px 7px 40px !important;
+        margin: 0 !important;
+
+        font-size: 11px !important;
+        font-weight: 400 !important;
+        line-height: 1.2 !important;
+
+        text-transform: none !important;
+    }
+
+
+    /* -------------------------------------
+       NESTED SUBMENU CONTAINERS
+    ------------------------------------- */
+
+    .sazu-topnav-menu .sazu-dropdown-content .sazu-dropdown-content {
+
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+
+    /* -------------------------------------
+       SUBMENU END SPACING
+    ------------------------------------- */
+
+    .sazu-topnav-menu .sazu-dropdown-content .sazu-dropdown-content {
+
+        padding-bottom: 5px !important;
+    }
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content {
+
+        padding-bottom: 5px !important;
+    }
+
+    /* -------------------------------------
+   CONSISTENT HOVER – ALL NESTED LEVELS
+------------------------------------- */
+
+    /* First-level subcategories, including those with children */
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content>a:hover,
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content>.sazu-dropdown>a:hover {
+        color: #444 !important;
+        background: #e5e9ec !important;
+        box-shadow: inset 3px 0 0 var(--border-hover) !important;
+    }
+
+    /* Third-level entries */
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content .sazu-dropdown>.sazu-dropdown-content>a:hover {
+        color: #444 !important;
+        background: #e5e9ec !important;
+        box-shadow: inset 3px 0 0 var(--border-hover) !important;
+    }
+
+
+}
+
+/* =========================================
+   MOBILE – NESTED DROPDOWN POSITIONING
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .sazu-topnav-menu .sazu-dropdown-content .sazu-dropdown>.sazu-dropdown-content {
+
+        position: static !important;
+        width: 100% !important;
+    }
+
+}
+
+
+/* =========================================
+   SAZU DESKTOP NAVIGATION
+   Unified dropdown panel with nested lists
+   Applies only above 1100px
+========================================= */
+
+@media (min-width: 1101px) {
+
+    /* -------------------------------------
+       MAIN NAVIGATION ITEMS
+    ------------------------------------- */
+
+    .sazu-topnav-menu>.sazu-dropdown {
+        position: relative;
+    }
+
+
+    /* -------------------------------------
+       MAIN DROPDOWN PANEL
+       Closed by default
+    ------------------------------------- */
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content {
+        display: none;
+        position: absolute;
+
+        top: calc(100% - 30px);
+        left: 0;
+        right: auto;
+
+        min-width: 270px;
+        max-height: calc(100vh - 130px);
+        overflow-y: auto;
+
+        margin: 0;
+        padding: 10px 0;
+
+        background: #ffffff;
+        border: none;
+        border-radius: 0 0 4px 4px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+
+        z-index: 1002;
+    }
+
+
+    /* -------------------------------------
+       OPEN ONLY THE MAIN CATEGORY PANEL
+    ------------------------------------- */
+
+    .sazu-topnav-menu>.sazu-dropdown:hover>.sazu-dropdown-content,
+
+    .sazu-topnav-menu>.sazu-dropdown:focus-within>.sazu-dropdown-content {
+        display: block;
+    }
+
+
+    /* -------------------------------------
+       NESTED CATEGORY CONTAINERS
+       Keep all levels in the same panel
+    ------------------------------------- */
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content .sazu-dropdown {
+
+        display: block;
+        position: static;
+
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+
+    /* Nested dropdown panels are always visible */
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content .sazu-dropdown>.sazu-dropdown-content {
+
+        display: block;
+        position: static;
+
+        width: 100%;
+        min-width: 0;
+
+        margin: 0;
+        padding: 0;
+
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+
+        transform: none;
+    }
+
+
+    /* -------------------------------------
+   FIRST- AND SECOND-LEVEL ENTRIES
+   Direct links and categories with children
+------------------------------------- */
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content>a,
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content .sazu-dropdown>a {
+
+        display: block;
+        box-sizing: border-box;
+
+        padding: 9px 18px;
+
+        color: #444;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.4;
+
+        text-decoration: none;
+        text-transform: none;
+        letter-spacing: normal;
+
+        background: transparent;
+        box-shadow: none;
+    }
+
+
+    /* -------------------------------------
+   THIRD-LEVEL ENTRIES
+------------------------------------- */
+
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content .sazu-dropdown>.sazu-dropdown-content>a {
+
+        display: block;
+        box-sizing: border-box;
+
+        padding: 5px 18px 5px 34px;
+
+        color: #444;
+        font-family: 'Open Sans', sans-serif;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.4;
+
+        text-decoration: none;
+        text-transform: none;
+        letter-spacing: normal;
+
+        background: transparent;
+        box-shadow: none;
+    }
+
+
+    /* -------------------------------------
+   HOVER EFFECT – ALL DROPDOWN LEVELS
+------------------------------------- */
+
+    /* First- and second-level entries */
+    .sazu-topnav-menu .sazu-dropdown-content a:hover {
+        color: #444;
+        background: #f3f5f7;
+        box-shadow: inset 3px 0 0 var(--border-hover);
+    }
+
+    /* Third-level entries */
+    .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content .sazu-dropdown>.sazu-dropdown-content>a:hover {
+        color: #444;
+        background: #f3f5f7;
+        box-shadow: inset 3px 0 0 var(--border-hover);
+    }
+
+
+    /* -------------------------------------
+       REMOVE DESKTOP UNDERLINES FROM
+       LINKS INSIDE THE DROPDOWN
+    ------------------------------------- */
+
+    .sazu-dropdown-content .sazu-dropdown>a::after {
+        display: none;
+    }
+
+
+    /* -------------------------------------
+       KEYBOARD ACCESSIBILITY
+    ------------------------------------- */
+
+    .sazu-dropdown>a:focus-visible,
+    .sazu-dropdown-content a:focus-visible {
+        outline: 2px solid #444;
+        outline-offset: -2px;
+    }
+
+}
+
+
+/* =========================================
+   NESTED SUBCATEGORY WINDOWS
+   Reusable across all category groups
+========================================= */
+
+/* -----------------------------------------
+   PARENT SUBCATEGORY CONTAINER
+----------------------------------------- */
+
+.subcategory-wrapper:not(.nested-subcategory-wrapper) {
+    position: relative;
+    overflow: visible;
+}
+
+
+/* -----------------------------------------
+   NESTED SUBCATEGORY WINDOW
+----------------------------------------- */
+
+.nested-subcategory-wrapper {
+    display: none;
+    position: relative;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 8px 0 0;
+    padding: 8px 10px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--blue);
+    border-radius: 0 5px 5px 0;
+
+    box-shadow: 0 5px 17px rgba(23, 63, 95, 0.09);
+}
+
+/* Open state */
+
+.nested-subcategory-wrapper.open[aria-hidden="false"] {
+    display: block;
+}
+
+/* Closed state */
+
+.nested-subcategory-wrapper[aria-hidden="true"] {
+    display: none;
+}
+
+
+/* -----------------------------------------
+   NESTED SUBCATEGORY HEADING
+----------------------------------------- */
+
+.nested-subcategory-wrapper .subcategory-heading {
+    margin-bottom: 8px;
+
+    color: var(--blue);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+
+/* -----------------------------------------
+   NESTED SUBCATEGORY BUTTON CONTAINER
+----------------------------------------- */
+
+.nested-subcategory-wrapper .subcategory-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+
+/* -----------------------------------------
+   NESTED SUBCATEGORY BUTTONS
+   Compact styling for all nested categories
+----------------------------------------- */
+
+.nested-subcategory-wrapper .subcategory {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+
+    min-height: 0 !important;
+    line-height: 1.2 !important;
+}
+
+
+/* -----------------------------------------
+   PARENT BUTTON AND SUBMENU ARROW
+----------------------------------------- */
+
+.subcategory-parent {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.subcategory-parent .submenu-arrow {
+    font-size: 11px;
+    transition: transform var(--transition);
+}
+
+.subcategory-parent[aria-expanded="true"] .submenu-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* =========================================
+   NESTED SUB-SUBCATEGORY WINDOWS
+   Additional level of nesting
+========================================= */
+
+.nested-subsubcategory-wrapper {
+    display: block;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 8px 0 0;
+    padding: 8px 10px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--blue);
+    border-radius: 0 5px 5px 0;
+}
+
+.nested-subsubcategory-wrapper[hidden],
+.nested-category-content[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   RESPONSIVE ADJUSTMENTS
+========================================= */
+
+@media (max-width: 750px) {
+
+    /* Nested windows */
+
+    .nested-subcategory-wrapper,
+    .nested-subsubcategory-wrapper {
+        width: 100%;
+        margin-top: 10px;
+        padding: 7px 9px;
+    }
+
+    /* Nested buttons */
+
+    .nested-subcategory-wrapper .subcategory-buttons {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .nested-subcategory-wrapper .subcategory {
+        width: 100%;
+        text-align: left;
+    }
+
+}
+
+
+/* =========================================
+   SUBCATEGORY ITEMS – NESTED WINDOW WIDTH
+========================================= */
+
+.subcategory-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+/* Parent and nested window */
+.subcategory-item {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    align-items: flex-start;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Parent button keeps its natural width */
+.subcategory-item>.subcategory-parent {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+}
+
+/* Nested window uses the available menu width */
+.subcategory-item>.nested-subcategory-wrapper {
+    width: calc(100vw - 100%);
+    min-width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin-top: 6px;
+}
+
+/* Mobile */
+@media (max-width: 750px) {
+    .subcategory-item {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    .subcategory-item>.nested-subcategory-wrapper {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Nested panel repositioned by JavaScript */
+.subcategory-buttons>.nested-subcategory-wrapper {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   MOBILE – SUBCATEGORY WIDTH AND SPACING
+========================================= */
+
+@media (max-width: 750px) {
+
+    /* IV. Razred button stretches to full width */
+    .subcategory-item {
+        width: 100%;
+        flex: 0 0 100%;
+        align-items: stretch;
+    }
+
+    .subcategory-item>.subcategory-parent {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        align-self: stretch;
+        justify-content: space-between;
+    }
+
+    /* Reduce spacing before Folia / Fagopyrum panel */
+    .subcategory-buttons>.nested-subcategory-wrapper {
+        margin-top: 4px;
     }
 
 }

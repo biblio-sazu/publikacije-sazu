@@ -158,6 +158,21 @@ function closeAllSubmenus() {
 
     });
 
+
+    // Close all nested submenu parent buttons
+
+    document.querySelectorAll(
+        ".subcategory-parent[aria-controls]"
+    ).forEach(button => {
+
+        button.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    });
+
+
 }
 
 
@@ -740,99 +755,277 @@ mainCategoryButtons.forEach(button => {
 
 
 // =========================================
-// SUBCATEGORY BUTTONS
+// GENERIC NESTED SUBCATEGORY SYSTEM
 // =========================================
 
-subcategoryButtons.forEach(button => {
+function closeNestedSubmenus(exceptSubmenu = null) {
 
-    button.addEventListener(
-        "click",
-        () => {
+    document.querySelectorAll(
+        ".nested-subcategory-wrapper"
+    ).forEach(submenu => {
 
-            const subcategory =
-                button.dataset.subcategory;
+        if (submenu === exceptSubmenu) return;
+
+        submenu.classList.remove("open");
+
+        submenu.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        const parentButton = document.querySelector(
+            `[aria-controls="${submenu.id}"]`
+        );
+
+        if (parentButton) {
+            parentButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+        }
+
+    });
+
+}
 
 
-            const submenu =
-                button.closest(
-                    ".subcategory-wrapper"
-                );
+// =========================================
+// POSITION NESTED WINDOWS AFTER PARENT ROW
+// =========================================
 
 
-            if (!submenu) {
-                return;
-            }
+// =========================================
+// POSITION NESTED WINDOWS AFTER PARENT ROW
+// =========================================
 
 
-            const mainButton =
-                document.querySelector(
-                    `[aria-controls="${submenu.id}"]`
-                );
+function positionNestedSubcategoryWindows() {
 
+    document.querySelectorAll(".subcategory-item").forEach(item => {
 
-            if (!mainButton) {
-                return;
-            }
+        const parentButton = item.querySelector(
+            ":scope > .subcategory-parent[aria-controls]"
+        );
 
+        if (!parentButton) return;
 
-            // ---------------------------------
-            // ACTIVE MAIN CATEGORY
-            // ---------------------------------
+        const submenu = document.getElementById(
+            parentButton.getAttribute("aria-controls")
+        );
 
-            setActiveMainCategory(
-                mainButton
+        const container = item.parentElement;
+
+        if (!submenu || !container) return;
+
+        // Temporarily hide the panel so it cannot
+        // influence the measurement of the buttons.
+        const previousDisplay = submenu.style.display;
+        submenu.style.display = "none";
+
+        // Measure the natural positions of all flex items.
+        const layoutItems = Array.from(container.children)
+            .filter(element => element !== submenu)
+            .map(element => ({
+                flexItem: element,
+                visualElement: element.classList.contains("subcategory-item")
+                    ? element.querySelector(":scope > .subcategory-parent")
+                    : element
+            }))
+            .filter(entry =>
+                entry.visualElement &&
+                entry.visualElement.getBoundingClientRect().width > 0
             );
 
+        const parentTop = parentButton.getBoundingClientRect().top;
 
-            // ---------------------------------
-            // ACTIVE SUBCATEGORY
-            // ---------------------------------
+        // Find the last item on IV. Razred's natural row.
+        const sameRowItems = layoutItems.filter(entry =>
+            Math.abs(
+                entry.visualElement.getBoundingClientRect().top - parentTop
+            ) < 2
+        );
 
-            clearActiveSubcategory();
+        if (sameRowItems.length) {
 
-            button.classList.add(
-                "active"
-            );
+            const lastItemOnRow = sameRowItems[sameRowItems.length - 1];
+
+            // Position the panel after the complete flex item.
+            lastItemOnRow.flexItem.after(submenu);
+
+        }
+
+        // Restore the panel's original display state.
+        submenu.style.display = previousDisplay;
+
+    });
+
+}
 
 
-            // ---------------------------------
-            // SET FILTER
-            // ---------------------------------
+// =========================================
+// NESTED SUBCATEGORY PARENT BUTTONS
+// =========================================
 
-            currentCategory =
-                mainButton.dataset.category;
+document.querySelectorAll(
+    ".subcategory-parent[aria-controls]"
+).forEach(button => {
 
-            currentSubcategory =
-                subcategory;
+    button.addEventListener("click", event => {
 
+        event.preventDefault();
+        event.stopPropagation();
 
-            // ---------------------------------
-            // KEEP SUBMENU OPEN
-            // ---------------------------------
+        const submenuId = button.getAttribute(
+            "aria-controls"
+        );
 
-            submenu.classList.add(
-                "open"
-            );
+        const submenu = document.getElementById(
+            submenuId
+        );
+
+        if (!submenu) return;
+
+        const mainSubmenu = button.closest(
+            ".subcategory-wrapper:not(.nested-subcategory-wrapper)"
+        );
+
+        if (!mainSubmenu) return;
+
+        const mainButton = document.querySelector(
+            `[aria-controls="${mainSubmenu.id}"]`
+        );
+
+        if (!mainButton) return;
+
+        const wasOpen = submenu.classList.contains("open");
+
+        closeNestedSubmenus();
+
+        if (!wasOpen) {
+
+            submenu.classList.add("open");
 
             submenu.setAttribute(
                 "aria-hidden",
                 "false"
             );
 
-            mainButton.setAttribute(
+            button.setAttribute(
                 "aria-expanded",
                 "true"
             );
 
+        }
 
-            // ---------------------------------
-            // UPDATE BOOKS
-            // ---------------------------------
+        setActiveMainCategory(mainButton);
 
-            updateBooks();
+        clearActiveSubcategory();
+
+        button.classList.add("active");
+
+        currentCategory = mainButton.dataset.category;
+
+        currentSubcategory = button.dataset.subcategory;
+
+        mainSubmenu.classList.add("open");
+
+        mainSubmenu.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        mainButton.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        requestAnimationFrame(() => {
+            positionNestedSubcategoryWindows();
+        });
+
+        updateBooks();
+
+    });
+
+});
+
+
+// =========================================
+// NORMAL AND NESTED SUBCATEGORY BUTTONS
+// =========================================
+
+subcategoryButtons.forEach(button => {
+
+    // Parent buttons are handled separately.
+    if (button.matches(".subcategory-parent[aria-controls]")) {
+        return;
+    }
+
+    button.addEventListener("click", event => {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const mainSubmenu = button.closest(
+            ".subcategory-wrapper:not(.nested-subcategory-wrapper)"
+        );
+
+        if (!mainSubmenu) return;
+
+        const mainButton = document.querySelector(
+            `[aria-controls="${mainSubmenu.id}"]`
+        );
+
+        if (!mainButton) return;
+
+        // Determine whether this is inside a nested submenu.
+        const nestedSubmenu = button.closest(
+            ".nested-subcategory-wrapper"
+        );
+
+        // Activate main category.
+        setActiveMainCategory(mainButton);
+
+        // Update active subcategory.
+        clearActiveSubcategory();
+
+        button.classList.add("active");
+
+        // Update filters.
+        currentCategory = mainButton.dataset.category;
+
+        currentSubcategory = button.dataset.subcategory;
+
+        // Keep main submenu open.
+        mainSubmenu.classList.add("open");
+
+        mainSubmenu.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+        mainButton.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        // IMPORTANT:
+        // Keep the nested submenu open when
+        // Folia or Fagopyrum is selected.
+
+        if (nestedSubmenu) {
+
+            closeNestedSubmenus(nestedSubmenu);
+
+        } else {
+
+            closeNestedSubmenus();
 
         }
-    );
+
+        updateBooks();
+
+    });
 
 });
 
@@ -981,36 +1174,6 @@ function initializeBookOverlay(book) {
         }
     );
 
-
-    // -----------------------------------------
-    // KEYBOARD ACCESS
-    // -----------------------------------------
-
-    bookLink.addEventListener(
-        "keydown",
-        event => {
-
-            if (!isSmallScreen()) {
-                return;
-            }
-
-
-            if (
-                event.key !== "Enter" &&
-                event.key !== " "
-            ) {
-                return;
-            }
-
-
-            event.preventDefault();
-            event.stopPropagation();
-
-
-            toggleBookOverlay(book);
-
-        }
-    );
 
 }
 
@@ -1302,6 +1465,19 @@ function getBookLabel(count) {
 }
 
 // =========================================
+// RECALCULATE NESTED WINDOW POSITIONS
+// ON SCREEN RESIZE
+// =========================================
+
+window.addEventListener("resize", () => {
+
+    requestAnimationFrame(() => {
+        positionNestedSubcategoryWindows();
+    });
+
+});
+
+// =========================================
 // INITIALIZE
 // =========================================
 
@@ -1354,3 +1530,136 @@ if (letopisIntroLink) {
     );
 
 }
+
+
+// =========================================
+// SAZU MOBILE NAVIGATION
+// =========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("sazuMenuToggle");
+    const navigation = document.getElementById("sazuTopnavMenu");
+
+    if (!menuToggle || !navigation) {
+        return;
+    }
+
+    // -----------------------------------------
+    // OPEN / CLOSE MAIN MENU
+    // -----------------------------------------
+
+    function closeMenu() {
+
+        navigation.classList.remove("mobile-open");
+        menuToggle.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Odpri meni");
+
+        navigation.querySelectorAll(".sazu-dropdown").forEach(dropdown => {
+            dropdown.classList.remove("mobile-submenu-open");
+        });
+
+    }
+
+    menuToggle.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+        const isOpen = navigation.classList.contains("mobile-open");
+
+        if (isOpen) {
+            closeMenu();
+        } else {
+
+            navigation.classList.add("mobile-open");
+            menuToggle.classList.add("active");
+
+            menuToggle.setAttribute("aria-expanded", "true");
+            menuToggle.setAttribute("aria-label", "Zapri meni");
+
+        }
+
+    });
+
+
+    // -----------------------------------------
+    // NESTED DROPDOWN MENUS
+    // -----------------------------------------
+
+    navigation.querySelectorAll(".sazu-dropdown").forEach(dropdown => {
+
+        const link = dropdown.querySelector(":scope > a");
+
+        const submenu = dropdown.querySelector(":scope > .sazu-dropdown-content");
+
+        if (!link || !submenu) {
+            return;
+        }
+
+        link.addEventListener("click", function (event) {
+
+            if (window.innerWidth > 1100) {
+                return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            const isOpen = dropdown.classList.contains("mobile-submenu-open");
+
+            // Close only sibling dropdowns
+            const parent = dropdown.parentElement;
+
+            parent.querySelectorAll(":scope > .sazu-dropdown").forEach(sibling => {
+
+                if (sibling !== dropdown) {
+
+                    sibling.classList.remove("mobile-submenu-open");
+
+                    sibling.querySelectorAll(".sazu-dropdown").forEach(nested => {
+                        nested.classList.remove("mobile-submenu-open");
+                    });
+
+                }
+
+            });
+
+            // Toggle selected dropdown
+            dropdown.classList.toggle("mobile-submenu-open", !isOpen);
+
+        });
+
+    });
+
+
+    // -----------------------------------------
+    // CLOSE MENU WHEN CLICKING OUTSIDE
+    // -----------------------------------------
+
+    document.addEventListener("click", function (event) {
+
+        if (
+            !navigation.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            closeMenu();
+        }
+
+    });
+
+
+    // -----------------------------------------
+    // CLOSE MENU WITH ESCAPE
+    // -----------------------------------------
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+
+    });
+
+});

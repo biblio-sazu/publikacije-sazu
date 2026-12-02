@@ -2,6 +2,12 @@
 <html lang="sl">
 
 <head>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -11,6 +17,155 @@
 </head>
 
 <body>
+
+    <!-- SAZU TOP NAV BAR -->
+    <div class="sazu-topnav">
+        <div class="sazu-topnav-inner">
+
+            <!-- MOBILE MENU BUTTON -->
+            <button class="sazu-menu-toggle" id="sazuMenuToggle" type="button" aria-label="Odpri meni"
+                aria-expanded="false" aria-controls="sazuTopnavMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <a href="https://www.sazu.si/" class="sazu-brand">
+                <img src="images/OSTALO/sazu-logo.png" alt="Slovenska akademija znanosti in umetnosti"
+                    class="sazu-logo">
+            </a>
+
+            <nav class="sazu-topnav-menu" id="sazuTopnavMenu">
+
+                <div class="sazu-dropdown">
+                    <a href="https://www.sazu.si/o-sazu">O SAZU</a>
+
+                    <div class="sazu-dropdown-content">
+
+                        <a href="https://www.sazu.si/predstavitev">Predstavitev</a>
+                        <a href="https://www.sazu.si/zgodovina">Zgodovina</a>
+
+                        <div class="sazu-dropdown">
+                            <a href="https://www.sazu.si/vodstvo">Vodstvo</a>
+
+                            <div class="sazu-dropdown-content">
+                                <a href="https://www.sazu.si/predsednik">Predsednik</a>
+                                <a href="https://www.sazu.si/podpredsednika">Podpredsednika</a>
+                                <a href="https://www.sazu.si/glavni-tajnik">Glavni tajnik</a>
+                                <a href="https://www.sazu.si/predsedstvo">Predsedstvo</a>
+                                <a href="https://www.sazu.si/izvrsilni-odbor">Izvršilni odbor</a>
+                                <a href="https://www.sazu.si/skupscina">Skupščina</a>
+                            </div>
+
+                        </div>
+
+                        <a href="https://www.sazu.si/izjave-sazu">Izjave SAZU</a>
+                        <a href="https://www.sazu.si/organigram">Organigram</a>
+                        <a href="https://www.sazu.si/uprava">Uprava</a>
+
+                        <div class="sazu-dropdown">
+                            <a href="https://www.sazu.si/informacije-javnega-znacaja">Informacije javnega značaja</a>
+
+                            <div class="sazu-dropdown-content">
+                                <a href="https://www.sazu.si/katalog-informacij">Katalog</a>
+                                <a href="https://www.sazu.si/javni-razpisi">Javni razpisi</a>
+                                <a href="https://www.sazu.si/javno-narocanje">Javno naročanje</a>
+                                <a href="https://www.sazu.si/pravni-akti">Pravni akti</a>
+                                <a href="https://www.sazu.si/mediji">Mediji</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sazu-dropdown">
+                    <a href="https://www.sazu.si/clani-sazu">Člani</a>
+                    <div class="sazu-dropdown-content">
+
+                        <div class="sazu-dropdown">
+                            <a href="https://www.sazu.si/clani-sazu">Razredi</a>
+
+                            <div class="sazu-dropdown-content">
+                                <a href="https://www.sazu.si/clani-sazu/1">Zgodovinske in družbene vede</a>
+                                <a href="https://www.sazu.si/clani-sazu/2">Filološke in literarne vede</a>
+                                <a href="https://www.sazu.si/clani-sazu/3">Matematične, fizikalne, kemijske in tehniške
+                                    vede</a>
+                                <a href="https://www.sazu.si/clani-sazu/4">Naravoslovne vede</a>
+                                <a href="https://www.sazu.si/clani-sazu/5">Umetnosti</a>
+                                <a href="https://www.sazu.si/clani-sazu/6">Medicinske vede</a>
+                            </div>
+
+                        </div>
+                        <a href="https://www.sazu.si/pokojni-clani">Pokojni člani</a>
+                        <a href="https://www.sazu.si/znanstveni-sodelavci">Znanstveni sodelavci</a>
+                        <a href="https://www.sazu.si/pokojni-znanstveni-sodelavci">Pokojni znanstveni sodelavci</a>
+                    </div>
+                </div>
+
+                <div class="sazu-dropdown">
+                    <a href="https://www.sazu.si/dejavnosti-sazu">Dejavnosti</a>
+                    <div class="sazu-dropdown-content">
+
+                        <div class="sazu-dropdown">
+                            <a href="https://www.sazu.si/delovna-telesa-sazu">Delovna telesa</a>
+
+                            <div class="sazu-dropdown-content">
+                                <a href="https://www.sazu.si/svet-za-varovanje-okolja-pri-sazu">Varovanje okolja</a>
+                                <a href="https://www.sazu.si/komisija-za-clovekove-pravice-pri-sazu">Človekove
+                                    pravice</a>
+                                <a href="https://www.sazu.si/delovna-telesa-sazu/3">Energetika</a>
+                                <a href="https://www.sazu.si/delovna-telesa-sazu/4">Narodne manjšine</a>
+                                <a href="https://www.sazu.si/delovna-telesa-sazu/5">Pravopis</a>
+                                <a href="https://www.sazu.si/delovna-telesa-sazu/6">Statutarna vprašanja</a>
+                                <a href="https://www.sazu.si/delovna-telesa-sazu/8">Tisk in publikacije</a>
+                                <a href="https://www.sazu.si/komisija-za-slovenski-jezik-v-javnosti">Komisija za
+                                    slovenski jezik in javnosti</a>
+                                <a href="https://www.sazu.si/svet-za-razvoj">Svet za razvoj</a>
+                                <a href="https://www.sazu.si/svet-za-raziskave-antarktike-in-arktike">Svet za raziskave
+                                    Antarktike in Arktike</a>
+                                <a href="https://www.sazu.si/arhiv-delovnih-teles">Arhiv delovnih teles</a>
+                            </div>
+
+                        </div>
+                        <a href="https://www.sazu.si/naravna-in-kulturna-dediscina">Naravna in kulturna dediščina</a>
+                        <a href="https://www.sazu.si/ustanove-sazu">Ustanove</a>
+                    </div>
+                </div>
+
+                <div class="sazu-dropdown">
+                    <a href="https://www.sazu.si/dogodki/">Dogodki in objave</a>
+                </div>
+
+                <div class="sazu-dropdown">
+                    <a href="https://biblio-sazu.github.io/publikacije-sazu/">Publikacije</a>
+                </div>
+
+                <div class="sazu-dropdown">
+                    <a href="https://www.sazu.si/mednarodno-sodelovanje">Mednarodno</a>
+                    <div class="sazu-dropdown-content">
+                        <a href="https://www.sazu.si/predstavitev-mednarodnega-sodelovanja">Predstavitev</a>
+                        <a href="https://www.sazu.si/bilateralno-sodelovanje">Bilateralno sodelovanje</a>
+                        <a href="https://www.sazu.si/mednarodne-znanstvene-organizacije">Mednarodne znanstvene
+                            organizacije</a>
+                        <a href="https://www.sazu.si/medakademijske-izmenjave">Medakademijske izmenjave</a>
+                        <a href="https://www.sazu.si/arhiv-letnih-porocil-oddelka">Arhiv letnih poročil</a>
+                        <a href="https://www.sazu.si/mednarodni-razpisi">Mednarodni razpisi</a>
+                        <a href="https://www.sazu.si/mednarodni-dogodki">Mednarodni dogodki</a>
+
+                    </div>
+                </div>
+
+                <div class="sazu-dropdown">
+                    <a href="https://www.sazu.si/biblioteka">Biblioteka</a>
+                </div>
+
+                <div class="sazu-dropdown">
+                    <a href="https://www.sazu.si/blog/">Blog</a>
+                </div>
+
+            </nav>
+        </div>
+    </div>
+
 
     <!-- HEADER IMAGE ROW -->
     <div class="header-image-row">
@@ -319,9 +474,10 @@
                     </div>
                 </div>
 
+
                 <!-- =====================================
-             RAZREDI SAZU SUBMENU
-        ====================================== -->
+     RAZREDI SAZU SUBMENU
+====================================== -->
 
                 <div class="subcategory-wrapper" id="razrediSubmenu" aria-hidden="true">
 
@@ -329,34 +485,52 @@
                         Razredi SAZU
                     </div>
 
-
                     <div class="filter-buttons subcategory-buttons">
-
 
                         <button class="filter subcategory" data-subcategory="irazred" type="button">
                             I. Razred za zgodovinske in družbene vede
                         </button>
 
-
                         <button class="filter subcategory" data-subcategory="iirazred" type="button">
                             II. Razred za filološke in literarne vede
                         </button>
-
 
                         <button class="filter subcategory" data-subcategory="iiirazred" type="button">
                             III. razred za matematične, fizikalne, kemijske in tehniške vede
                         </button>
 
+                        <!-- IV. RAZRED WITH NESTED WINDOW -->
+                        <div class="subcategory-item">
 
-                        <button class="filter subcategory" data-subcategory="ivrazred" type="button">
-                            IV. Razred za naravoslovne vede
-                        </button>
+                            <button class="filter subcategory subcategory-parent" data-subcategory="ivrazred"
+                                type="button" aria-expanded="false" aria-controls="ivrazredSubmenu">
 
+                                IV. Razred za naravoslovne vede
+                                <span class="submenu-arrow">▾</span>
+
+                            </button>
+
+                            <div class="nested-subcategory-wrapper" id="ivrazredSubmenu" aria-hidden="true">
+
+                                <div class="filter-buttons subcategory-buttons">
+
+                                    <button class="filter subcategory" data-subcategory="folia" type="button">
+                                        Folia
+                                    </button>
+
+                                    <button class="filter subcategory" data-subcategory="fagopyrum" type="button">
+                                        Fagopyrum
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
 
                         <button class="filter subcategory" data-subcategory="vrazred" type="button">
                             V. Razred za umetnosti
                         </button>
-
 
                         <button class="filter subcategory" data-subcategory="virazred" type="button">
                             VI. Razred za medicinske vede
@@ -366,10 +540,9 @@
 
                 </div>
 
-
                 <!-- =====================================
-             ZBIRKE SAZU SUBMENU
-        ====================================== -->
+                    ZBIRKE SAZU SUBMENU
+                    ====================================== -->
 
                 <div class="subcategory-wrapper" id="zbirkeSubmenu" aria-hidden="true">
 
@@ -4651,10 +4824,67 @@
                     </a>
                 </article>
 
+                <article class="book-card" data-category="splosno" data-subcategory="" data-year="2013" data-order=""
+                    data-title="Slovenska akademija znanosti in umetnosti ob petinsedemdesetletnici, biografski zbornik"
+                    data-author="Andrej Kranjc"
+                    data-other-authors="Igor Lapajne, Marko Zaplatil, Peter Štih, Kajetan Gantar, Alojz Kralj, Matija Gogala, Niko Grafenauer, Marjan Kordaš"
+                    data-collection="" data-isbn="978-961-268-025-1" data-cobiss-id="269149184"
+                    data-keywords="slovenska akademija znanosti in umetnosti, člani, biografije, znanstvene ustanove, akademije, znanstvenoraziskovalno delo, zborniki">
 
+                    <a href="https://dirros.openscience.si/Dokument.php?id=54348&lang=slv" class="book-link"
+                        target="_blank" rel="noopener">
+                        <div class="book-icon">
+                            <img src="images/splosno/ob75biografski.webp" alt="Naslovnica knjige Ob 75 biografski">
+                        </div>
+                        <div class="book-content">
+                            <p class="book-series">
+                            </p>
+                            <h3>
+                                Slovenska akademija znanosti in umetnosti ob petinsedemdesetletnici: biografski zbornik
+                            </h3>
+                            <p class="book-author">
+                                Andrej Kranjc (ur.)
+                            </p>
+                            <p class="book-year">
+                                2013
+                            </p>
+                        </div>
+                        <span class="arrow">
+                            →
+                        </span>
+                    </a>
+                </article>
 
+                <article class="book-card" data-category="splosno" data-subcategory="" data-year="2018" data-order=""
+                    data-title="Slovenska akademija znanosti in umetnosti ob osemdesetletnici, biografski zbornik pokojnih članov"
+                    data-author="Uroš Skalerič"
+                    data-other-authors="Peter Štih, Kajetan Gantar, Alojz Kralj, Matija Gogala, Niko Grafenauer, Milček Komelj, Marjan Kordaš, Veronika Simoniti, Tadej Bajd"
+                    data-collection="" data-isbn="978-961-268-058-9" data-cobiss-id="296625152"
+                    data-keywords="slovenska akademija znanosti in umetnosti, člani, biografije, znanstvene ustanove, akademije, znanstvenoraziskovalno delo, zborniki">
 
-
+                    <a href="https://dirros.openscience.si/Dokument.php?id=54349&lang=slv" class="book-link"
+                        target="_blank" rel="noopener">
+                        <div class="book-icon">
+                            <img src="images/splosno/ob80biografski.webp" alt="Naslovnica knjige Ob 80 biografski">
+                        </div>
+                        <div class="book-content">
+                            <p class="book-series">
+                            </p>
+                            <h3>
+                                Slovenska akademija znanosti in umetnosti ob osemdesetletnici: biografski zbornik
+                                pokojnih članov</h3>
+                            <p class="book-author">
+                                Uroš Skalerič (ur.)
+                            </p>
+                            <p class="book-year">
+                                2018
+                            </p>
+                        </div>
+                        <span class="arrow">
+                            →
+                        </span>
+                    </a>
+                </article>
 
 
 
