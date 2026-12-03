@@ -381,7 +381,7 @@ MAIN CATEGORY MENU
 
 }
 
-.category-main[data-category="razredi-sazu"].active .submenu-arrow {
+.category-main[aria-expanded="true"] .submenu-arrow {
     transform: rotate(180deg);
 }
 
@@ -2623,15 +2623,15 @@ REDUCED MOTION
    HOVER EFFECT – ALL DROPDOWN LEVELS
 ------------------------------------- */
 
-    /* First- and second-level entries */
-    .sazu-topnav-menu .sazu-dropdown-content a:hover {
-        color: #444;
-        background: #f3f5f7;
-        box-shadow: inset 3px 0 0 var(--border-hover);
-    }
+    /* Direct submenu links */
+    .sazu-topnav-menu .sazu-dropdown-content>a:hover,
+
+    /* Nested categories, including Razredi */
+    .sazu-topnav-menu .sazu-dropdown-content .sazu-dropdown>a:hover,
 
     /* Third-level entries */
     .sazu-topnav-menu>.sazu-dropdown>.sazu-dropdown-content .sazu-dropdown>.sazu-dropdown-content>a:hover {
+
         color: #444;
         background: #f3f5f7;
         box-shadow: inset 3px 0 0 var(--border-hover);
