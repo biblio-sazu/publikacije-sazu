@@ -366,40 +366,48 @@ function updateBooks() {
             subcategories.includes(currentSubcategory);
 
 
+
         // -------------------------------------
         // SEARCH
         // -------------------------------------
 
-        const bookText =
-            normalizeSearchText(book.textContent);
+        // Combine visible text and all searchable
+        // metadata stored in the data-* attributes.
+
+        const bookSearchableText = normalizeSearchText([
+            book.textContent,
+            book.dataset.title,
+            book.dataset.author,
+            book.dataset.otherAuthors,
+            book.dataset.collection,
+            book.dataset.isbn,
+            book.dataset.cobissId,
+            book.dataset.keywords,
+            book.dataset.year
+        ].filter(Boolean).join(" "));
 
         const publicationYears = getPublicationYears(book);
 
-        const yearSearchMatches =
-            searchWords.length === 0 ||
-            searchWords.every(word => {
-                if (!/^\d{1,4}$/.test(word)) {
-                    return false;
-                }
-
-                const year = Number(word);
-
-                return (
-                    publicationYears.start > 0 &&
-                    year >= publicationYears.start &&
-                    year <= publicationYears.end
-                );
-            });
+        // Every search word must match either the
+        // searchable metadata or the publication year.
 
         const searchMatches =
             searchWords.length === 0 ||
-            searchWords.every(word =>
-                bookText.includes(word)
-            ) ||
-            (
-                searchWords.length === 1 &&
-                yearSearchMatches
-            );
+            searchWords.every(word => {
+
+                const textMatches =
+                    bookSearchableText.includes(word);
+
+                const yearMatches =
+                    /^\d{1,4}$/.test(word) &&
+                    publicationYears.start > 0 &&
+                    Number(word) >= publicationYears.start &&
+                    Number(word) <= publicationYears.end;
+
+                return textMatches || yearMatches;
+
+            });
+
 
 
         // -------------------------------------
