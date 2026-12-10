@@ -902,7 +902,7 @@ BOOK OVERLAY — DESKTOP
     bottom: calc(-1 * var(--overlay-vertical-overlap));
 
     left:
-        calc(var(--card-padding) + var(--book-cover-width) + var(--book-cover-gap) + var(--overlay-gap));
+        calc(var(--card-padding) + var(--book-cover-width) + var(--book-cover-gap) + var(--overlay-gap) - 15px);
 
     width: auto;
 
