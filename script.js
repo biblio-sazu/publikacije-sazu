@@ -1671,3 +1671,222 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+
+ 
+// =========================================
+// ADAPTIVE BOOK COVER IMAGE SCALER
+// =========================================
+
+(() => {
+
+    const coverImages = document.querySelectorAll(
+        ".book-icon img"
+    );
+
+    const coverRecords = new Map();
+
+
+    // -----------------------------------------
+    // INITIALIZE EACH COVER
+    // -----------------------------------------
+
+    function initializeCover(img) {
+
+        if (coverRecords.has(img)) return;
+
+        const originalSrc =
+            img.currentSrc || img.src;
+
+        if (!originalSrc) return;
+
+        const source = new Image();
+
+        source.crossOrigin = "anonymous";
+
+        const record = {
+            source: source,
+            lastSize: null,
+            observer: null
+        };
+
+        coverRecords.set(img, record);
+
+
+        source.onload = () => {
+
+            resizeCover(img, record);
+
+        };
+
+
+        source.onerror = () => {
+
+            console.warn(
+                "Could not load original cover:",
+                originalSrc
+            );
+
+        };
+
+
+        source.src = originalSrc;
+
+
+        // Observe changes in displayed dimensions
+        record.observer = new ResizeObserver(() => {
+
+            resizeCover(img, record);
+
+        });
+
+        record.observer.observe(img);
+
+    }
+
+
+    // -----------------------------------------
+    // RESIZE COVER
+    // -----------------------------------------
+
+    function resizeCover(img, record) {
+
+        const source = record.source;
+
+        if (!source.complete || !source.naturalWidth) {
+            return;
+        }
+
+        const rect = img.getBoundingClientRect();
+
+        if (!rect.width || !rect.height) return;
+
+        const dpr = window.devicePixelRatio || 1;
+
+        const width = Math.round(rect.width * dpr);
+        const height = Math.round(rect.height * dpr);
+
+        const size = `${width}x${height}`;
+
+        if (record.lastSize === size) return;
+
+
+        // Match object-fit: cover
+        const scale = Math.max(
+            rect.width / source.naturalWidth,
+            rect.height / source.naturalHeight
+        );
+
+        const sourceWidth = rect.width / scale;
+        const sourceHeight = rect.height / scale;
+
+        const sourceX =
+            (source.naturalWidth - sourceWidth) / 2;
+
+        const sourceY =
+            (source.naturalHeight - sourceHeight) / 2;
+
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+
+        ctx.drawImage(
+            source,
+            sourceX,
+            sourceY,
+            sourceWidth,
+            sourceHeight,
+            0,
+            0,
+            width,
+            height
+        );
+
+
+        try {
+
+            const resizedImage = canvas.toDataURL(
+                "image/webp",
+                0.95
+            );
+
+            img.src = resizedImage;
+
+            record.lastSize = size;
+
+        } catch (error) {
+
+            console.warn(
+                "Could not resize book cover:",
+                img,
+                error
+            );
+
+        }
+
+    }
+
+
+    // -----------------------------------------
+    // INITIALIZE EXISTING COVERS
+    // -----------------------------------------
+
+    coverImages.forEach(initializeCover);
+
+
+    // -----------------------------------------
+    // HANDLE NEW OR LAZY-LOADED IMAGES
+    // -----------------------------------------
+
+    const imageObserver = new MutationObserver(() => {
+
+        document.querySelectorAll(
+            ".book-icon img"
+        ).forEach(img => {
+
+            if (!coverRecords.has(img)) {
+                initializeCover(img);
+            }
+
+        });
+
+    });
+
+    imageObserver.observe(
+        document.querySelector("#bookGrid"),
+        {
+            childList: true,
+            subtree: true
+        }
+    );
+
+
+    // -----------------------------------------
+    // HANDLE BROWSER ZOOM AND RESIZING
+    // -----------------------------------------
+
+    window.addEventListener("resize", () => {
+
+        coverRecords.forEach((record, img) => {
+
+            resizeCover(img, record);
+
+        });
+
+    });
+
+
+    console.log(
+        `Adaptive image scaler initialized for ${coverRecords.size} covers.`
+    );
+
+})();
+
