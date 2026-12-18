@@ -1673,7 +1673,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
- 
+
 // =========================================
 // ADAPTIVE BOOK COVER IMAGE SCALER
 // =========================================
@@ -1887,6 +1887,26 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log(
         `Adaptive image scaler initialized for ${coverRecords.size} covers.`
     );
+
+
+    // -----------------------------------------
+    // HANDLE MOBILE PINCH ZOOM
+    // -----------------------------------------
+
+    if (window.visualViewport) {
+
+        window.visualViewport.addEventListener("resize", () => {
+
+            coverRecords.forEach((record, img) => {
+
+                resizeCover(img, record);
+
+            });
+
+        });
+
+    }
+
 
 })();
 
