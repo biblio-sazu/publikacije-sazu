@@ -734,7 +734,7 @@ BOOK COVER
 
 .book-icon {
     width: var(--book-cover-width);
-    height: 130px;
+    height: 140px;
 
     flex: 0 0 var(--book-cover-width);
 
@@ -784,7 +784,7 @@ BOOK CONTENT
 
     flex: 1 1 auto;
 
-    padding-right: 8px;
+    padding-right: 5px;
 
 }
 
@@ -1066,7 +1066,7 @@ TABLET
     }
 
     .book-icon {
-        height: 110px;
+        height: 120px;
     }
 
     .book-link {
@@ -1217,7 +1217,7 @@ MOBILE
 
     .book-icon {
         width: 95px;
-        height: 125px;
+        height: 135px;
         flex-basis: 95px;
         margin-right: 15px;
     }
@@ -1228,7 +1228,7 @@ MOBILE
 
         flex: 1 1 auto;
 
-        padding-right: 17px;
+        padding-right: 15px;
     }
 
     .book-content h3 {
@@ -1482,7 +1482,7 @@ VERY SMALL SCREENS
 
     .book-icon {
         width: 80px;
-        height: 110px;
+        height: 120px;
         flex-basis: 80px;
         margin-right: 12px;
     }
