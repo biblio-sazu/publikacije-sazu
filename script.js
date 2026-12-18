@@ -1680,6 +1680,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
 (() => {
 
+    // Disable adaptive scaling in Firefox and on mobile devices
+    const isFirefox = navigator.userAgent.toLowerCase().includes("firefox");
+
+    const isMobile = window.matchMedia("(max-width: 750px)").matches ||
+        navigator.userAgentData?.mobile ||
+        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isFirefox || isMobile) {
+        console.log("Adaptive image scaler disabled for this browser/device.");
+        return;
+    }
+
     const coverImages = document.querySelectorAll(
         ".book-icon img"
     );
